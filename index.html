@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#652b65">
+<title>Dos años, un mismo amor ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #2b123c, #652b65, #b45b87);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.fondo {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.corazon {
+    position: absolute;
+    bottom: -30px;
+    color: rgba(255,255,255,0.25);
+    animation: flotar 9s linear infinite;
+}
+
+@keyframes flotar {
+    from {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.contenedor {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: auto;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.etiqueta {
+    color: #ffd3e5;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 7vw, 60px);
+    margin: 20px 0;
+}
+
+.descripcion {
+    color: #f8ddec;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: auto;
+}
+
+.decoracion {
+    font-size: 35px;
+    margin: 25px;
+}
+
+.cartas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 55px;
+}
+
+.carta-contenedor {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 30px 20px;
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    transition: 0.4s;
+}
+
+.carta-contenedor:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.17);
+}
+
+.anio {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #ffd5e7;
+}
+
+.sobre {
+    font-size: 85px;
+    margin: 25px 0;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.sobre:hover {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.carta-contenedor p {
+    color: #f9e4f0;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    background: #ffd2e5;
+    color: #652b65;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.carta-abierta {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 8, 29, 0.85);
+    z-index: 10;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.contenido-carta {
+    background: linear-gradient(145deg, #fff8fb, #fce5ef);
+    color: #713b5b;
+    max-width: 600px;
+    width: 100%;
+    padding: 40px 30px;
+    border-radius: 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: aparecer 0.5s ease;
+    box-shadow: 0 15px 60px #0005;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.contenido-carta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.contenido-carta p {
+    text-align: left;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.firma {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px !important;
+    text-align: right !important;
+    margin-top: 25px;
+}
+
+.cerrar {
+    margin-top: 15px;
+    background: #8e4b70;
+    color: white;
+}
+
+/* CONTADOR 2027 */
+
+.titulo-contador {
+    font-family: 'Playfair Display', serif;
+    color: #a34e78;
+    margin: 20px 0 15px;
+    font-size: 19px;
+    text-align: center;
+}
+
+.contador {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 20px 0 30px;
+}
+
+.contador div {
+    background: linear-gradient(145deg, #f6c6dc, #e9a9c8);
+    border-radius: 12px;
+    padding: 15px 5px;
+    box-shadow: 0 4px 12px #a34e7825;
+    text-align: center;
+}
+
+.contador span {
+    display: block;
+    font-size: 25px;
+    font-weight: bold;
+    color: #713b5b;
+}
+
+.contador small {
+    font-size: 10px;
+    color: #713b5b;
+}
+
+.frase-contador {
+    text-align: center !important;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #a34e78;
+    margin-bottom: 25px !important;
+}
+
+.pie {
+    margin-top: 65px;
+    color: #f6d9e8;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    .contenedor {
+        padding: 40px 15px;
+    }
+
+    .contenido-carta {
+        padding: 30px 22px;
+    }
+
+    .contador span {
+        font-size: 19px;
+    }
+
+    .contador small {
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="fondo" id="fondo"></div>
+
+<main class="contenedor">
+
+    <div class="etiqueta">
+        UNA HISTORIA QUE QUIERO SEGUIR ESCRIBIENDO
+    </div>
+
+    <h1>Para el amor de mi vida ❤️</h1>
+
+    <p class="descripcion">
+        Hay años que terminan, otros que comienzan,
+        pero hay personas que uno desea tener a su lado
+        en cada uno de ellos. Tú eres esa persona para mí.
+    </p>
+
+    <div class="decoracion">💗 ✨ 💗</div>
+
+    <h2 style="font-family:'Playfair Display';">
+        Dos cartas, dos momentos, un mismo amor.
+    </h2>
+
+    <section class="cartas">
+
+        <div class="carta-contenedor">
+            <div class="anio">2026</div>
+            <div class="sobre" onclick="abrirCarta('carta2026')">💌</div>
+            <p>Una última carta antes de despedir este año...</p>
+            <button onclick="abrirCarta('carta2026')">
+                Abrir mi última carta de 2026
+            </button>
+        </div>
+
+        <div class="carta-contenedor">
+            <div class="anio">2027</div>
+            <div class="sobre" onclick="abrirCarta('carta2027')">💝</div>
+            <p>Una nueva carta para todos los sueños que nos esperan...</p>
+            <button onclick="abrirCarta('carta2027')">
+                Abrir mi primera carta de 2027
+            </button>
+        </div>
+
+    </section>
+
+    <div class="pie">
+        Hecho con todo mi amor, solamente para ti. ❤️
+        <br><br>
+        2026 → 2027 | Tú y yo.
+    </div>
+
+</main>
+
+<!-- CARTA 2026 -->
+
+<div class="carta-abierta" id="carta2026">
+
+    <div class="contenido-carta">
+
+        <h2>💌 Mi última carta de 2026</h2>
+
+        <p>Mi amor:</p>
+
+        <p>
+            Hoy quiero despedir este 2026 escribiéndote estas palabras,
+            porque si hay algo que quiero llevarme de este año,
+            es cada recuerdo, cada sonrisa y cada momento que
+            hemos compartido.
+        </p>
+
+        <p>
+            No todo ha sido perfecto. Hemos tenido días bonitos,
+            momentos difíciles y situaciones que quizá nos han
+            enseñado muchas cosas. Pero quiero que sepas que
+            lo que siento por ti es algo que valoro muchísimo.
+        </p>
+
+        <p>
+            Gracias por haber formado parte de mi 2026,
+            por cada instante en el que me hiciste sonreír,
+            por tus abrazos, tus palabras y por ser esa persona
+            tan especial en mi vida.
+        </p>
+
+        <p>
+            Si pudiera pedir algo antes de que termine este año,
+            sería que nunca olvides lo importante que eres para mí.
+            Me quedo con lo bonito, aprendo de lo difícil y guardo
+            en mi corazón todo lo que hemos vivido.
+        </p>
+
+        <p>
+            No quiero despedir este año sin decirte que te quiero
+            muchísimo y que me siento afortunado de haberte conocido.
+        </p>
+
+        <p class="firma">
+            Con todo mi amor,<br>
+            Tu persona favorita. ❤️
+        </p>
+
+        <button class="cerrar" onclick="cerrarCarta('carta2026')">
+            Cerrar carta
+        </button>
+
+    </div>
+</div>
+
+<!-- CARTA 2027 CON CONTADOR -->
+
+<div class="carta-abierta" id="carta2027">
+
+    <div class="contenido-carta">
+
+        <h2>💝 Mi primera carta de 2027</h2>
+
+        <h3 class="titulo-contador">
+            Nuestro tiempo en 2027 ❤️
+        </h3>
+
+        <div class="contador">
+
+            <div>
+                <span id="dias">0</span>
+                <small>Días</small>
+            </div>
+
+            <div>
+                <span id="horas">00</span>
+                <small>Horas</small>
+            </div>
+
+            <div>
+                <span id="minutos">00</span>
+                <small>Minutos</small>
+            </div>
+
+            <div>
+                <span id="segundos">00</span>
+                <small>Segundos</small>
+            </div>
+
+        </div>
+
+        <p class="frase-contador">
+            Cada segundo cuenta cuando se trata de compartir
+            la vida contigo. ❤️
+        </p>
+
+        <p>Mi niña hermosa:</p>
+
+        <p>
+            ¡Feliz 2027, mi amor! ❤️
+        </p>
+
+        <p>
+            Comienza un nuevo año y quiero que sepas que uno
+            de mis deseos más grandes es seguir compartiendo
+            momentos contigo.
+        </p>
+
+        <p>
+            Quiero que este año esté lleno de nuevas aventuras,
+            risas inesperadas, abrazos interminables, besos,
+            sueños cumplidos y recuerdos que algún día podamos
+            mirar y decir: qué bonito fue vivir todo esto juntos.
+        </p>
+
+        <p>
+            No te prometo un año perfecto, porque sé que la vida
+            tiene sus dificultades. Pero sí quiero prometerte que
+            voy a esforzarme por ser mejor, escucharte, cuidarte,
+            comprenderte y demostrarte con acciones lo mucho
+            que significas para mí.
+        </p>
+
+        <p>
+            Quiero seguir eligiéndote, seguir conociéndote,
+            celebrar tus logros y acompañarte cuando las cosas
+            no sean fáciles.
+        </p>
+
+        <p>
+            Ojalá que cuando termine este 2027 podamos mirar atrás
+            y descubrir que construimos muchísimos recuerdos
+            hermosos.
+        </p>
+
+        <p>
+            Gracias por existir y por darle un lugar tan especial
+            a mi corazón. Si algo deseo para este nuevo año,
+            es que podamos escribir juntos una historia todavía
+            más bonita.
+        </p>
+
+        <p class="firma">
+            Por un 2027 contigo.<br>
+            Te quiero muchísimo. ❤️
+        </p>
+
+        <button class="cerrar" onclick="cerrarCarta('carta2027')">
+            Cerrar carta
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+// ABRIR CARTAS
+
+function abrirCarta(id) {
+    document.getElementById(id).style.display = "flex";
+    document.body.style.overflow = "hidden";
+}
+
+// CERRAR CARTAS
+
+function cerrarCarta(id) {
+    document.getElementById(id).style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+// CERRAR AL TOCAR FUERA DE LA CARTA
+
+document.querySelectorAll(".carta-abierta").forEach(carta => {
+
+    carta.addEventListener("click", function(e) {
+
+        if (e.target === this) {
+            this.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+    });
+
+});
+
+// CONTADOR DESDE EL 1 DE ENERO DE 2027
+
+function actualizarContador() {
+
+    const inicio = new Date(2027, 0, 1, 0, 0, 0);
+    const ahora = new Date();
+
+    let diferencia = Math.max(0, ahora - inicio);
+
+    const segundosTotales = Math.floor(diferencia / 1000);
+
+    const dias = Math.floor(segundosTotales / 86400);
+
+    const horas = Math.floor(
+        (segundosTotales % 86400) / 3600
+    );
+
+    const minutos = Math.floor(
+        (segundosTotales % 3600) / 60
+    );
+
+    const segundos = segundosTotales % 60;
+
+    document.getElementById("dias").textContent = dias;
+
+    document.getElementById("horas").textContent =
+        String(horas).padStart(2, "0");
+
+    document.getElementById("minutos").textContent =
+        String(minutos).padStart(2, "0");
+
+    document.getElementById("segundos").textContent =
+        String(segundos).padStart(2, "0");
+}
+
+actualizarContador();
+
+setInterval(actualizarContador, 1000);
+
+// CORAZONES FLOTANTES
+
+const fondo = document.getElementById("fondo");
+
+for (let i = 0; i < 25; i++) {
+
+    const corazon = document.createElement("span");
+
+    corazon.className = "corazon";
+    corazon.innerHTML = "♥";
+
+    corazon.style.left = Math.random() * 100 + "%";
+
+    corazon.style.fontSize =
+        (12 + Math.random() * 20) + "px";
+
+    corazon.style.animationDuration =
+        (6 + Math.random() * 10) + "s";
+
+    corazon.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    fondo.appendChild(corazon);
+}
+
+</script>
+
+</body>
+</html>
